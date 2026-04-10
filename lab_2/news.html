@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новини — iStore</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="home.html" class="nav-logo">📱 iStore</a>
+  <ul class="nav-links">
+    <li><a href="home.html">Головна</a></li>
+    <li><a href="store.html">Магазин</a></li>
+    <li><a href="news.html">Новини</a></li>
+    <li><a href="contacts.html">Контакти</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Пошук..." class="search-input">
+    </div>
+    <button class="btn-cart">🛒 Кошик <span class="cart-badge">0</span></button>
+    <button class="btn-auth" id="authOpen">Увійти</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="container">
+    <h1 class="section-title">Новини iStore</h1>
+
+    <!-- Легенда -->
+    <div style="display:flex;gap:18px;margin-bottom:22px;flex-wrap:wrap">
+      <span style="display:flex;align-items:center;gap:7px;font-size:0.82rem;color:var(--muted)"><span class="n-dot s-normal"></span>Звичайна</span>
+      <span style="display:flex;align-items:center;gap:7px;font-size:0.82rem;color:var(--muted)"><span class="n-dot s-important"></span>Важлива</span>
+      <span style="display:flex;align-items:center;gap:7px;font-size:0.82rem;color:var(--muted)"><span class="n-dot s-critical"></span>Дуже важлива</span>
+    </div>
+
+    <div class="news-grid">
+      <div class="news-list">
+        <div class="n-item" data-i="0"><span class="n-dot s-critical"></span><div><div class="n-title">iStore — офіційний партнер Apple</div><div class="n-date">15 Березня 2025</div></div></div>
+        <div class="n-item" data-i="1"><span class="n-dot s-important"></span><div><div class="n-title">iPhone 17 Pro вже у продажу!</div><div class="n-date">10 Березня 2025</div></div></div>
+        <div class="n-item" data-i="2"><span class="n-dot s-important"></span><div><div class="n-title">Весняний розпродаж — до -20%</div><div class="n-date">1 Березня 2025</div></div></div>
+        <div class="n-item" data-i="3"><span class="n-dot s-normal"></span><div><div class="n-title">Гарантія збільшена до 2 років</div><div class="n-date">20 Лютого 2025</div></div></div>
+        <div class="n-item" data-i="4"><span class="n-dot s-normal"></span><div><div class="n-title">Нова програма trade-in</div><div class="n-date">5 Лютого 2025</div></div></div>
+      </div>
+      <div class="news-detail" id="newsDetail"><p style="color:var(--muted)">Оберіть новину зліва...</p></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="home.html">Головна</a><a href="store.html">Магазин</a>
+  <a href="news.html">Новини</a><a href="contacts.html">Контакти</a>
+  <p style="margin-top:10px">© 2025 iStore — офіційний партнер Apple 🍎</p>
+</footer>
+
+<div class="cart-overlay modal-bg" id="cartOverlay"></div>
+<div class="cart-panel modal-bg" id="cartPanel">
+  <div class="cp-head"><h3>🛒 Кошик</h3><button class="btn-x" id="cartClose">✕</button></div>
+  <div class="cp-body" id="cartBody"></div>
+  <div class="cp-foot" id="cartFoot" style="display:none">
+    <div class="cp-total"><span>Разом:</span><strong id="cartTotal"></strong></div>
+    <button class="btn-primary" style="width:100%" onclick="showToast('✅ Замовлення оформлено!')">Оформити</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <button class="m-close" id="authClose">✕</button>
+    <h2>📱 iStore</h2><p class="sub">Увійдіть або зареєструйтесь</p>
+    <div class="m-tabs">
+      <button class="tab active" data-tab="login">Увійти</button>
+      <button class="tab" data-tab="reg">Реєстрація</button>
+    </div>
+    <div id="loginForm">
+      <div class="f-group"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+      <div class="f-group"><label>Пароль</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn-primary" style="width:100%" onclick="showToast('👋 Вхід успішний!');closeModal('authModal')">Увійти</button>
+    </div>
+    <div id="regForm" style="display:none">
+      <div class="f-group"><label>Ім'я</label><input type="text" placeholder="Ваше ім'я"></div>
+      <div class="f-group"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+      <div class="f-group"><label>Пароль</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn-primary" style="width:100%" onclick="showToast('🎉 Акаунт створено!');closeModal('authModal')">Зареєструватися</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="adModal">
+  <div class="ad-modal">
+    <button class="ad-close" id="adClose" disabled>✕</button>
+    <img src="img/iphone_17_pro_blue-blek.png" alt="" onerror="this.style.display='none'">
+    <h3>iPhone 17 Pro</h3>
+    <p>Найновіша модель вже у продажу!</p>
+    <div class="ad-timer" id="adTimer">Закрити через 5 с...</div>
+    <a href="store.html" class="btn-primary">Переглянути →</a>
+  </div>
+</div>
+
+<div class="sub-banner" id="subBanner">
+  <div class="sub-box">
+    <div><h4>🔔 Підпишіться на новини iStore</h4><p>Дізнавайтесь першими про акції</p></div>
+    <div class="sub-btns">
+      <button class="b-yes" id="subYes">Підписатися</button>
+      <button class="b-no" id="subNo">Ні, дякую</button>
+    </div>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTopBtn">↑</button>
+<div class="toast" id="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

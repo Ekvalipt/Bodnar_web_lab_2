@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакти — iStore</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="home.html" class="nav-logo">📱 iStore</a>
+  <ul class="nav-links">
+    <li><a href="home.html">Головна</a></li>
+    <li><a href="store.html">Магазин</a></li>
+    <li><a href="news.html">Новини</a></li>
+    <li><a href="contacts.html">Контакти</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Пошук..." class="search-input">
+    </div>
+    <button class="btn-cart">🛒 Кошик <span class="cart-badge">0</span></button>
+    <button class="btn-auth" id="authOpen">Увійти</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="container">
+    <h1 class="section-title">Контакти</h1>
+    <div class="contacts-grid">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="c-card"><div class="c-icon">📍</div><div><h4>Адреса</h4><p>вул. Головна, 42, Чернівці</p></div></div>
+        <div class="c-card"><div class="c-icon">📞</div><div><h4>Телефон</h4><p>+380 50 123 45 67</p></div></div>
+        <div class="c-card"><div class="c-icon">✉️</div><div><h4>Email</h4><p>hello@istore.ua</p></div></div>
+        <div class="c-card"><div class="c-icon">🕐</div><div><h4>Графік</h4><p>Пн–Сб: 10:00–20:00 / Нд: 11:00–18:00</p></div></div>
+      </div>
+      <div class="c-form">
+        <h3>Написати нам</h3>
+        <form id="cForm">
+          <div class="f-group"><label>Ім'я</label><input type="text" placeholder="Ваше ім'я" required></div>
+          <div class="f-group"><label>Email</label><input type="email" placeholder="email@example.com" required></div>
+          <div class="f-group"><label>Повідомлення</label><textarea placeholder="Ваше питання..." required></textarea></div>
+          <button type="submit" class="btn-primary" style="width:100%">Надіслати ✉️</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <a href="home.html">Головна</a><a href="store.html">Магазин</a>
+  <a href="news.html">Новини</a><a href="contacts.html">Контакти</a>
+  <p style="margin-top:10px">© 2025 iStore — офіційний партнер Apple 🍎</p>
+</footer>
+
+<div class="cart-overlay modal-bg" id="cartOverlay"></div>
+<div class="cart-panel modal-bg" id="cartPanel">
+  <div class="cp-head"><h3>🛒 Кошик</h3><button class="btn-x" id="cartClose">✕</button></div>
+  <div class="cp-body" id="cartBody"></div>
+  <div class="cp-foot" id="cartFoot" style="display:none">
+    <div class="cp-total"><span>Разом:</span><strong id="cartTotal"></strong></div>
+    <button class="btn-primary" style="width:100%" onclick="showToast('✅ Замовлення оформлено!')">Оформити</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <button class="m-close" id="authClose">✕</button>
+    <h2>📱 iStore</h2><p class="sub">Увійдіть або зареєструйтесь</p>
+    <div class="m-tabs">
+      <button class="tab active" data-tab="login">Увійти</button>
+      <button class="tab" data-tab="reg">Реєстрація</button>
+    </div>
+    <div id="loginForm">
+      <div class="f-group"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+      <div class="f-group"><label>Пароль</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn-primary" style="width:100%" onclick="showToast('👋 Вхід успішний!');closeModal('authModal')">Увійти</button>
+    </div>
+    <div id="regForm" style="display:none">
+      <div class="f-group"><label>Ім'я</label><input type="text" placeholder="Ваше ім'я"></div>
+      <div class="f-group"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+      <div class="f-group"><label>Пароль</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn-primary" style="width:100%" onclick="showToast('🎉 Акаунт створено!');closeModal('authModal')">Зареєструватися</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="adModal">
+  <div class="ad-modal">
+    <button class="ad-close" id="adClose" disabled>✕</button>
+    <img src="img/iphone_15_pro_silverjpg.jpg" alt="" onerror="this.style.display='none'">
+    <h3>Маєте питання?</h3>
+    <p>Наші консультанти завжди готові допомогти!</p>
+    <div class="ad-timer" id="adTimer">Закрити через 5 с...</div>
+    <a href="contacts.html" class="btn-primary">Написати нам ✉️</a>
+  </div>
+</div>
+
+<div class="sub-banner" id="subBanner">
+  <div class="sub-box">
+    <div><h4>🔔 Підпишіться на новини iStore</h4><p>Дізнавайтесь першими про акції</p></div>
+    <div class="sub-btns">
+      <button class="b-yes" id="subYes">Підписатися</button>
+      <button class="b-no" id="subNo">Ні, дякую</button>
+    </div>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTopBtn">↑</button>
+<div class="toast" id="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

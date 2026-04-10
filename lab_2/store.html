@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Магазин — iStore</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <a href="home.html" class="nav-logo">📱 iStore</a>
+  <ul class="nav-links">
+    <li><a href="home.html">Головна</a></li>
+    <li><a href="store.html">Магазин</a></li>
+    <li><a href="news.html">Новини</a></li>
+    <li><a href="contacts.html">Контакти</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Пошук..." class="search-input">
+    </div>
+    <button class="btn-cart">🛒 Кошик <span class="cart-badge">0</span></button>
+    <button class="btn-auth" id="authOpen">Увійти</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="container">
+    <h1 class="section-title">Каталог iPhone</h1>
+
+    <div class="filters">
+      <button class="f-btn active" data-f="all">Усі</button>
+      <button class="f-btn" data-f="ip14">iPhone 14</button>
+      <button class="f-btn" data-f="ip15">iPhone 15</button>
+      <button class="f-btn" data-f="ip16">iPhone 16</button>
+      <button class="f-btn" data-f="ip17">iPhone 17</button>
+      <div class="price-range">
+        <span>від</span><input type="number" id="pMin" placeholder="0">
+        <span>до</span><input type="number" id="pMax" placeholder="100000">
+        <span>₴</span>
+      </div>
+      <select class="f-select" id="sortSel">
+        <option value="def">Сортувати</option>
+        <option value="na">Назва А→Я</option>
+        <option value="nd">Назва Я→А</option>
+        <option value="pa">Ціна ↑</option>
+        <option value="pd">Ціна ↓</option>
+      </select>
+    </div>
+
+    <div class="cards" id="grid"></div>
+  </div>
+</div>
+
+<footer>
+  <a href="home.html">Головна</a><a href="store.html">Магазин</a>
+  <a href="news.html">Новини</a><a href="contacts.html">Контакти</a>
+  <p style="margin-top:10px">© 2025 iStore — офіційний партнер Apple 🍎</p>
+</footer>
+
+<div class="cart-overlay modal-bg" id="cartOverlay"></div>
+<div class="cart-panel modal-bg" id="cartPanel">
+  <div class="cp-head"><h3>🛒 Кошик</h3><button class="btn-x" id="cartClose">✕</button></div>
+  <div class="cp-body" id="cartBody"></div>
+  <div class="cp-foot" id="cartFoot" style="display:none">
+    <div class="cp-total"><span>Разом:</span><strong id="cartTotal"></strong></div>
+    <button class="btn-primary" style="width:100%" onclick="showToast('✅ Замовлення оформлено!')">Оформити</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <button class="m-close" id="authClose">✕</button>
+    <h2>📱 iStore</h2><p class="sub">Увійдіть або зареєструйтесь</p>
+    <div class="m-tabs">
+      <button class="tab active" data-tab="login">Увійти</button>
+      <button class="tab" data-tab="reg">Реєстрація</button>
+    </div>
+    <div id="loginForm">
+      <div class="f-group"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+      <div class="f-group"><label>Пароль</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn-primary" style="width:100%" onclick="showToast('👋 Вхід успішний!');closeModal('authModal')">Увійти</button>
+    </div>
+    <div id="regForm" style="display:none">
+      <div class="f-group"><label>Ім'я</label><input type="text" placeholder="Ваше ім'я"></div>
+      <div class="f-group"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+      <div class="f-group"><label>Пароль</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn-primary" style="width:100%" onclick="showToast('🎉 Акаунт створено!');closeModal('authModal')">Зареєструватися</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="adModal">
+  <div class="ad-modal">
+    <button class="ad-close" id="adClose" disabled>✕</button>
+    <img src="img/iphone_16_pro_selver.jpg" alt="" onerror="this.style.display='none'">
+    <h3>iPhone 16 Pro — Хіт!</h3>
+    <p>Camera Control та 4K 120fps. Купи зараз!</p>
+    <div class="ad-timer" id="adTimer">Закрити через 5 с...</div>
+    <button class="btn-primary" onclick="addToCart(3);closeModal('adModal')">В кошик</button>
+  </div>
+</div>
+
+<div class="sub-banner" id="subBanner">
+  <div class="sub-box">
+    <div><h4>🔔 Підпишіться на акції iStore</h4><p>Дізнавайтесь першими про знижки</p></div>
+    <div class="sub-btns">
+      <button class="b-yes" id="subYes">Підписатися</button>
+      <button class="b-no" id="subNo">Ні, дякую</button>
+    </div>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTopBtn">↑</button>
+<div class="toast" id="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
